@@ -1,0 +1,19 @@
+---
+# ==============================================
+# Global Variables
+# ==============================================
+
+project_name: "my-webapp"
+app_dir: "/opt/webapp"
+domain_name: ""           # example.com — bo'sh qolsa IP ishlatiladi
+
+# Docker
+docker_compose_version: "2.24.0"
+
+# Nginx
+nginx_port: 80
+nginx_ssl_port: 443
+
+# App
+app_image: "nginx:alpine"
+app_container_name: "webapp"

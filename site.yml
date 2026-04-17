@@ -1,0 +1,17 @@
+---
+# ==============================================
+# Main Playbook — Web Server Deploy
+# ==============================================
+- name: Deploy Web Application
+  hosts: webservers
+  become: true
+  gather_facts: true
+
+  vars_files:
+    - group_vars/all.yml
+
+  roles:
+    - role: docker
+      tags: docker
+    - role: webserver
+      tags: webserver

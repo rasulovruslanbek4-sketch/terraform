@@ -1,0 +1,30 @@
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfplan
+.terraform.lock.hcl
+terraform.tfvars        # Secrets! Bu faylni hech qachon commit qilmang
+
+# Ansible
+ansible/inventory/hosts.ini   # Terraform tomonidan auto-generated
+*.retry
+/tmp/
+
+# SSH Keys
+*.pem
+*.key
+id_rsa*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/

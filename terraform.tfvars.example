@@ -1,0 +1,10 @@
+# terraform.tfvars — o'zingizning qiymatlaringizni kiriting
+# Bu faylni .gitignore ga qo'shing!
+
+aws_region       = "us-east-1"
+project_name     = "my-webapp"
+instance_type    = "t3.micro"
+key_name         = "my-aws-keypair"          # AWS-dagi key pair nomi
+private_key_path = "~/.ssh/my-aws-keypair.pem"
+server_user      = "ubuntu"
+allowed_ssh_cidr = "0.0.0.0/0"              # O'z IP'ingizni kiriting: "1.2.3.4/32"

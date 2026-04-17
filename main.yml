@@ -1,0 +1,76 @@
+---
+# ==============================================
+# Web server deploy
+# ==============================================
+
+- name: Create app directory
+  file:
+    path: "{{ app_dir }}"
+    state: directory
+    owner: ubuntu
+    group: ubuntu
+    mode: "0755"
+
+- name: Create subdirectories
+  file:
+    path: "{{ app_dir }}/{{ item }}"
+    state: directory
+    owner: ubuntu
+    group: ubuntu
+    mode: "0755"
+  loop:
+    - html
+    - nginx
+    - logs
+
+- name: Copy web files
+  copy:
+    src: "{{ item }}"
+    dest: "{{ app_dir }}/html/"
+    owner: ubuntu
+    group: ubuntu
+    mode: "0644"
+  with_fileglob:
+    - "files/html/*"
+  notify: Restart webapp
+
+- name: Deploy Nginx config
+  template:
+    src: nginx.conf.j2
+    dest: "{{ app_dir }}/nginx/nginx.conf"
+    owner: ubuntu
+    group: ubuntu
+    mode: "0644"
+  notify: Restart webapp
+
+- name: Deploy Docker Compose file
+  template:
+    src: docker-compose.yml.j2
+    dest: "{{ app_dir }}/docker-compose.yml"
+    owner: ubuntu
+    group: ubuntu
+    mode: "0644"
+  notify: Restart webapp
+
+- name: Pull Docker images
+  command:
+    cmd: docker compose pull
+    chdir: "{{ app_dir }}"
+  become_user: ubuntu
+
+- name: Start containers
+  command:
+    cmd: docker compose up -d --remove-orphans
+    chdir: "{{ app_dir }}"
+  become_user: ubuntu
+
+- name: Check containers are running
+  command:
+    cmd: docker compose ps
+    chdir: "{{ app_dir }}"
+  register: compose_status
+  become_user: ubuntu
+
+- name: Show container status
+  debug:
+    msg: "{{ compose_status.stdout_lines }}"
